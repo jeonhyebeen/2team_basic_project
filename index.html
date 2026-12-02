@@ -1,0 +1,568 @@
+<meta charset="utf-8">
+<title>TeamTalk 사내 메신저 시안</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<!-- 아이콘 (chat-draft.html의 ICONS와 같은 모양) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-notice" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-docs" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-meeting" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-approval" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+</svg>
+
+<!-- 화면 상태: JS 대신 숨긴 radio/checkbox + CSS :checked 로 전환 -->
+<input class="sr" type="radio" name="view" id="v-desk" checked>
+<input class="sr" type="radio" name="view" id="v-login">
+<input class="sr" type="radio" name="view" id="v-mobile">
+<input class="sr" type="checkbox" id="show-comp">
+<input class="sr" type="radio" name="sec" id="s-today" checked>
+<input class="sr" type="radio" name="sec" id="s-chat">
+<input class="sr" type="radio" name="sec" id="s-notice">
+<input class="sr" type="radio" name="sec" id="s-docs">
+<input class="sr" type="radio" name="sec" id="s-meet">
+<input class="sr" type="radio" name="sec" id="s-cal">
+<input class="sr" type="radio" name="sec" id="s-appr">
+<input class="sr" type="checkbox" id="m-new">
+<input class="sr" type="checkbox" id="t-close">
+<input class="sr" type="checkbox" id="l-otp">
+
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1><span class="logo-mark">T</span>TeamTalk 사내 메신저</h1>
+      <p>조별과제 UI 시안 · HTML/CSS만 사용 · 모든 이름과 내용은 예시입니다</p>
+    </div>
+    <div class="ctrl">
+      <nav class="views" aria-label="화면 선택">
+        <label for="v-desk">PC</label>
+        <label for="v-login">로그인</label>
+        <label for="v-mobile">모바일</label>
+      </nav>
+      <label class="toggle" for="show-comp"><i></i>React 컴포넌트 표시</label>
+    </div>
+  </div>
+</header>
+
+<main class="band stage">
+  <div class="wrap">
+
+<!-- =============================== PC =============================== -->
+<section class="screen s-desk window" data-c="<App />">
+  <div class="chrome"><b></b><b></b><b></b><span>teamtalk.ourcompany.co.kr</span></div>
+
+  <nav class="rail" data-c="<Rail />">
+    <div class="rail-logo">T</div>
+    <label class="rail-item" for="s-today"><svg class="i"><use href="#i-today"/></svg><span>오늘</span><em class="rail-badge">9</em></label>
+    <label class="rail-item" for="s-notice"><svg class="i"><use href="#i-notice"/></svg><span>공지</span><em class="rail-badge">2</em></label>
+    <label class="rail-item" for="s-chat"><svg class="i"><use href="#i-chat"/></svg><span>채팅</span><em class="rail-badge">4</em></label>
+    <label class="rail-item" for="s-docs"><svg class="i"><use href="#i-docs"/></svg><span>요청</span></label>
+    <label class="rail-item" for="s-meet"><svg class="i"><use href="#i-meeting"/></svg><span>회의실</span></label>
+    <label class="rail-item" for="s-cal"><svg class="i"><use href="#i-calendar"/></svg><span>캘린더</span></label>
+    <label class="rail-item" for="s-appr"><svg class="i"><use href="#i-approval"/></svg><span>결재</span><em class="rail-badge">3</em></label>
+    <label class="rail-me" for="v-login" title="김하늘 · 프론트엔드팀 (누르면 로그아웃)"><div class="avatar sm a1">하늘<span class="status"></span></div></label>
+  </nav>
+
+  <!-- ---------- 오늘 ---------- -->
+  <div class="pane p-today">
+    <main class="main" data-c="<TodayMain />">
+      <div class="main-head">
+        <div><div class="main-title">좋은 아침이에요, 김하늘님</div><div class="main-sub">12월 1일 (화) · 오늘 확인할 일이 9건 있어요</div></div>
+        <div class="head-actions"><span class="live"><i></i>실시간 연결됨</span></div>
+      </div>
+      <div class="main-body">
+        <div class="stats" data-c="<TodayStats />">
+          <label class="stat hot" for="s-chat"><b>4</b><span>안 읽은 대화</span></label>
+          <label class="stat hot" for="s-appr"><b>3</b><span>결재 대기</span></label>
+          <label class="stat hot" for="s-notice"><b>2</b><span>안 읽은 공지</span></label>
+          <label class="stat" for="s-cal"><b>2</b><span>오늘 일정</span></label>
+        </div>
+        <div class="today-grid">
+          <section class="tcard" data-c="<UnreadChats />">
+            <h3>안 읽은 대화 <label for="s-chat">채팅으로 →</label></h3>
+            <label class="trow" for="s-chat"><div class="avatar sm a5">민수</div><div class="item-info"><div class="item-title">박민수</div><div class="item-sub">소켓 이벤트 이름 정리해서 보내드릴게요</div></div><span class="unread-badge">1</span></label>
+            <label class="trow" for="s-chat"><div class="avatar sm a2">프</div><div class="item-info"><div class="item-title"><span class="tag blue">부서</span>프론트엔드팀</div><div class="item-sub">오세린: 넵 저는 모바일 화면 위주로 해볼게요</div></div><span class="unread-badge">2</span></label>
+            <label class="trow" for="s-chat"><div class="avatar sm a6">전</div><div class="item-info"><div class="item-title"><span class="tag purple">전사</span>전사 소통방</div><div class="item-sub">최유나: 오늘 오후 4시 전사 보안 교육이 있습니다.</div></div><span class="unread-badge">1</span></label>
+          </section>
+          <section class="tcard" data-c="<PendingApprovals />">
+            <h3>내 결재 차례 <label for="s-appr">결재로 →</label></h3>
+            <label class="trow" for="s-appr"><div class="item-info"><div class="item-title"><span class="tag gray">휴가신청서</span>연차 휴가 신청 (12/24 ~ 12/26)</div><div class="item-sub">한지호 · 오늘 기안</div></div><span class="tag amber">진행</span></label>
+            <label class="trow" for="s-appr"><div class="item-info"><div class="item-title"><span class="tag gray">구매요청서</span>디자인 툴 라이선스 구매</div><div class="item-sub">오세린 · 480,000원 · 오늘 기안</div></div><span class="tag amber">진행</span></label>
+            <label class="trow" for="s-appr"><div class="item-info"><div class="item-title"><span class="tag gray">지출결의서</span>프론트엔드팀 11월 회식비</div><div class="item-sub">오세린 · 320,000원 · 어제 기안</div></div><span class="tag amber">진행</span></label>
+          </section>
+          <section class="tcard" data-c="<TodaySchedule />">
+            <h3>오늘 일정 <label for="s-cal">캘린더로 →</label></h3>
+            <div class="trow past"><span class="tl-time">10:00</span><span class="tag purple">회의</span><div class="item-info"><div class="item-title">주간 전체 회의</div><div class="item-sub">대회의실 · 끝남</div></div></div>
+            <div class="trow"><span class="tl-time">14:00</span><span class="tag purple">회의</span><div class="item-info"><div class="item-title">채팅 프로젝트 회의</div><div class="item-sub">소회의실 A · 내 예약 · 14:00~16:00</div></div><label class="btn" for="s-meet">회의실</label></div>
+          </section>
+          <section class="tcard" data-c="<ImportantNotices />">
+            <h3>확인 안 한 공지 <label for="s-notice">공지로 →</label></h3>
+            <label class="trow" for="s-notice"><div class="item-info"><div class="item-title"><span class="tag red">필독</span>12월 전사 정보보안 교육 안내</div><div class="item-sub">최유나 · 11/30 · 18/32명 읽음</div></div><span class="dot-new"></span></label>
+            <label class="trow" for="s-notice"><div class="item-info"><div class="item-title">사내 메신저 정기 점검 안내 (12/5 22:00~24:00)</div><div class="item-sub">윤가영 · 11/29 · 27/32명 읽음</div></div><span class="dot-new"></span></label>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- 채팅 ---------- -->
+  <div class="pane p-chat">
+    <aside class="sidebar" data-c="<ChatSide />">
+      <div class="side-head"><h2>채팅</h2><label class="small-btn" for="m-new">+ 새 메시지</label></div>
+      <div class="search"><input id="chatSearch" placeholder="채팅방 검색"></div>
+      <input class="sr" type="radio" name="ct" id="ct-all" checked>
+      <input class="sr" type="radio" name="ct" id="ct-company">
+      <input class="sr" type="radio" name="ct" id="ct-dept">
+      <input class="sr" type="radio" name="ct" id="ct-personal">
+      <div class="tabs"><label class="tab" for="ct-all">전체<b>4</b></label><label class="tab" for="ct-company">전사<b>1</b></label><label class="tab" for="ct-dept">부서<b>2</b></label><label class="tab" for="ct-personal">개인<b>1</b></label></div>
+      <ul class="list">
+        <li class="list-item personal active" data-c="<RoomItem />"><div class="avatar a3">채</div><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">그룹</span>채팅 프로젝트 TF<span class="item-count">4</span></span><span class="item-time">오전 10:12</span></div><div class="item-row"><span class="item-sub">알림 토스트는 오른쪽 위에 쌓이게 할게요</span></div></div></li>
+        <li class="list-item company"><div class="avatar a6">전</div><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag purple">전사</span>전사 소통방<span class="item-count">8</span></span><span class="item-time">오전 10:20</span></div><div class="item-row"><span class="item-sub">오늘 오후 4시 전사 보안 교육이 있습니다.</span><span class="unread-badge">1</span></div></div></li>
+        <li class="list-item dept"><div class="avatar a2">프</div><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag blue">부서</span>프론트엔드팀<span class="item-count">3</span></span><span class="item-time">오전 9:22</span></div><div class="item-row"><span class="item-sub">넵 저는 모바일 화면 위주로 해볼게요</span><span class="unread-badge">2</span></div></div></li>
+        <li class="list-item personal"><div class="avatar a5">민수</div><div class="item-info"><div class="item-row"><span class="item-title">박민수</span><span class="item-time">오전 8:50</span></div><div class="item-row"><span class="item-sub">소켓 이벤트 이름 정리해서 보내드릴게요</span><span class="unread-badge">1</span></div></div></li>
+        <li class="list-item personal"><div class="avatar a4">서연</div><div class="item-info"><div class="item-row"><span class="item-title">이서연</span><span class="item-time">어제</span></div><div class="item-row"><span class="item-sub">컬러 팔레트 파일 받았어요, 감사해요!</span></div></div></li>
+      </ul>
+    </aside>
+
+    <main class="main" data-c="<ChatMain />">
+      <div class="main-head" data-c="<MainHead />">
+        <div><div class="main-title">채팅 프로젝트 TF</div><div class="main-sub">그룹 채팅 · 4명</div></div>
+        <div class="head-actions">
+          <span class="live" title="WebSocket 연결 상태"><i></i>실시간 연결됨</span>
+          <div class="head-members"><div class="avatar sm a5">민수</div><div class="avatar sm a4">서연</div><div class="avatar sm a2">지호</div></div>
+        </div>
+      </div>
+
+      <div class="messages" data-c="<MessageList />">
+        <div class="date-divider">12월 1일 (화)</div>
+        <div class="msg"><div class="avatar sm a5">민수</div><div class="msg-body"><span class="msg-name">박민수 · 백엔드팀</span><div class="msg-line"><div class="bubble">API 명세 초안 노션에 올렸어요!</div><div class="msg-meta"><span>오전 9:10</span></div></div></div></div>
+        <div class="msg mine" data-c="<Message />"><div class="msg-body"><div class="msg-line"><div class="bubble">좋아요. 저는 채팅방 화면 맡을게요</div><div class="msg-meta"><span class="read-count" tabindex="0">2<span class="tip">안 읽음: 이서연, 한지호</span></span><span>오전 9:15</span></div></div></div></div>
+        <div class="msg"><div class="avatar sm a4">서연</div><div class="msg-body"><span class="msg-name">이서연 · 디자인팀</span><div class="msg-line"><div class="file-msg"><span class="ext">FIG</span><div>채팅UI_컬러팔레트.fig<small>3.1MB · 다운로드</small></div></div><div class="msg-meta"><span class="read-count" tabindex="0">1<span class="tip">안 읽음: 박민수</span></span><span>오전 10:02</span></div></div></div></div>
+        <div class="msg"><div class="avatar sm a2">지호</div><div class="msg-body"><span class="msg-name">한지호 · 프론트엔드팀</span><div class="msg-line"><div class="bubble">읽음 숫자 노란색으로 하는 거 괜찮네요</div><div class="msg-meta"><span>오전 10:05</span></div></div></div></div>
+        <div class="msg mine"><div class="msg-body">
+          <div class="msg-line"><div class="bubble">알림 토스트는 오른쪽 위에 쌓이게 할게요</div><div class="msg-meta"><span class="read-count" tabindex="0">3<span class="tip">안 읽음: 박민수, 이서연, 한지호</span></span><span>오전 10:12</span></div></div>
+        </div></div>
+        <div class="msg mine sending"><div class="msg-body"><div class="msg-line"><div class="bubble">5초 뒤에 자동으로 사라지게 하고요</div><div class="msg-meta"><span>전송 중…</span></div></div></div></div>
+      </div>
+      <div class="typing" data-c="<TypingIndicator />"><span><i></i><i></i><i></i></span>이서연님이 입력 중...</div>
+      <div class="composer" data-c="<Composer />">
+        <button class="icon-btn" type="button" title="파일 첨부"><svg class="i"><use href="#i-clip"/></svg></button>
+        <textarea id="msgInput" rows="1" placeholder="메시지 입력 (Enter 전송, Shift+Enter 줄바꿈)"></textarea>
+        <button class="send-btn" type="button">전송</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- 공지 ---------- -->
+  <div class="pane p-notice">
+    <aside class="sidebar" data-c="<NoticeSide />">
+      <div class="side-head"><h2>공지</h2><span class="small-btn">+ 글쓰기</span></div>
+      <div class="acc-wrap">
+        <details class="acc" open data-c="<NoticeGroup />">
+          <summary>전체 공지 <small>3</small></summary>
+          <ul class="list">
+        <li class="list-item active"><div class="item-info"><div class="item-title"><span class="tag red">필독</span>12월 전사 정보보안 교육 안내</div><div class="item-sub">최유나 · 인사팀 · 11/30</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title">사내 메신저 정기 점검 안내 (12/5 22:00~24:00)</div><div class="item-sub">윤가영 · 경영지원팀 · 11/29</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title">연말 연차 사용 계획 제출 요청</div><div class="item-sub">최유나 · 인사팀 · 11/25</div></div></li>
+      </ul>
+        </details>
+        <details class="acc" open>
+          <summary>팀 공지 · 프론트엔드팀 <small>2</small></summary>
+          <ul class="list">
+        <li class="list-item"><div class="item-info"><div class="item-title">메신저 시안 리뷰 (12/2 오전 10시)</div><div class="item-sub">김하늘 · 12/1</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title">프론트엔드팀 코드 리뷰 규칙 변경</div><div class="item-sub">한지호 · 11/27</div></div></li>
+      </ul>
+        </details>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="main-head"><div><div class="main-title">공지사항</div><div class="main-sub">대상: 전체</div></div></div>
+      <div class="main-body">
+        <article class="card" data-c="<NoticeCard />">
+          <span class="tag red">필독</span><span class="tag gray">전체</span>
+          <h1>12월 전사 정보보안 교육 안내</h1>
+          <p class="meta">최유나 매니저 · 인사팀 · 11월 30일 (월)</p>
+          <div class="body-text">전 직원 대상 정보보안 교육이 진행됩니다.
+
+· 일시: 12월 3일 (목) 오후 3시
+· 장소: 3층 대회의실 (화상 참여 가능)
+· 대상: 전 직원 (필수)
+
+불참 시 다음 달 재교육 대상이 됩니다.</div>
+          <div class="read-box">읽음 확인 <b>18</b> / 32명 (56%)<div class="progress"><i style="width:56%"></i></div><p class="unread-names">안 읽은 사람 14명 · 박민수, 정우진 외 12명</p></div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- 요청 ---------- -->
+  <div class="pane p-docs">
+    <aside class="sidebar" data-c="<RequestSide />">
+      <div class="side-head"><h2>요청</h2><span class="small-btn">+ 등록</span></div>
+      <div class="search"><input id="docSearch" placeholder="제목, 기관명 검색"></div>
+      <input class="sr" type="radio" name="dt" id="dt-all" checked>
+      <input class="sr" type="radio" name="dt" id="dt-in">
+      <input class="sr" type="radio" name="dt" id="dt-out">
+      <div class="tabs"><label class="tab" for="dt-all">전체</label><label class="tab" for="dt-in">수신</label><label class="tab" for="dt-out">발신</label></div>
+      <ul class="list">
+        <li class="list-item in active"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag blue">수신</span>2027년 유지보수 계약 갱신 요청</span></div><div class="item-row"><span class="item-sub">한별시스템(주) · 11/30</span><span class="tag purple">검토중</span></div></div></li>
+        <li class="list-item out"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag green">발신</span>사내 메신저 구축 관련 협조 요청</span></div><div class="item-row"><span class="item-sub">다온테크 · 11/28</span><span class="tag gray">발송완료</span></div></div></li>
+        <li class="list-item in"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag blue">수신</span>정보보호 실태 점검 결과 통보</span></div><div class="item-row"><span class="item-sub">새솔시 정보통신과 · 11/26</span><span class="tag amber">접수</span></div></div></li>
+        <li class="list-item out"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag green">발신</span>납품 일정 변경 안내</span></div><div class="item-row"><span class="item-sub">가나상사 · 11/23</span><span class="tag gray">발송완료</span></div></div></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div class="main-head"><div><div class="main-title">요청</div><div class="main-sub">수신-2026-0412</div></div></div>
+      <div class="main-body">
+        <article class="card" data-c="<RequestCard />">
+          <span class="tag blue">수신</span><span class="tag purple">검토중</span>
+          <h1>2027년 유지보수 계약 갱신 요청</h1>
+          <div class="info-grid">
+            <div class="k">문서번호</div><div>수신-2026-0412</div>
+            <div class="k">보낸 곳</div><div>한별시스템(주)</div>
+            <div class="k">일자</div><div>11월 30일 (월)</div>
+            <div class="k">담당자</div><div>정우진 (기획팀)</div>
+          </div>
+          <div class="steps"><span class="done">접수</span><span class="on">검토중</span><span>처리완료</span></div>
+          <div class="body-text">현재 유지보수 계약이 이번 달 말 만료되어 2027년 계약 갱신을 요청드립니다.
+견적서를 첨부하오니 검토 후 회신 부탁드립니다.</div>
+          <div class="sub-title">첨부파일 2개</div>
+          <ul class="files">
+            <li class="file"><svg class="i" style="width:16px"><use href="#i-file"/></svg>계약갱신_요청서.pdf<span>다운로드</span></li>
+            <li class="file"><svg class="i" style="width:16px"><use href="#i-file"/></svg>2027_견적서.xlsx<span>다운로드</span></li>
+          </ul>
+          <div class="card-actions"><span class="btn">채팅으로 공유</span><span class="btn primary">처리완료(으)로 변경</span></div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- 회의실 ---------- -->
+  <div class="pane p-meet">
+    <aside class="sidebar" data-c="<MeetingSide />">
+      <div class="side-head"><h2>회의실 예약</h2></div>
+      <div class="side-section">내 예약 2건</div>
+      <ul class="list" style="flex:0 0 auto">
+        <li class="res-item"><div class="item-info"><div class="item-title">채팅 프로젝트 회의</div><div class="item-sub">12/1 14:00~16:00 · 소회의실 A</div></div><span class="cancel-btn">취소</span></li>
+        <li class="res-item"><div class="item-info"><div class="item-title">다온테크 화상 미팅</div><div class="item-sub">12/2 11:00~12:00 · 화상회의실</div></div><span class="cancel-btn">취소</span></li>
+      </ul>
+      <div class="side-section">회의실 안내</div>
+      <ul class="list">
+        <li class="res-item"><div class="avatar sm a1">실</div><div class="item-info"><div class="item-title">대회의실</div><div class="item-sub">3층 · 최대 12명</div></div></li>
+        <li class="res-item"><div class="avatar sm a2">A</div><div class="item-info"><div class="item-title">소회의실 A</div><div class="item-sub">3층 · 최대 6명</div></div></li>
+        <li class="res-item"><div class="avatar sm a3">B</div><div class="item-info"><div class="item-title">소회의실 B</div><div class="item-sub">4층 · 최대 4명</div></div></li>
+        <li class="res-item"><div class="avatar sm a6">실</div><div class="item-info"><div class="item-title">화상회의실</div><div class="item-sub">4층 · 최대 8명</div></div></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div class="main-head"><div><div class="main-title">회의실 현황</div><div class="main-sub">12월 1일 (화)</div></div>
+        <div class="head-actions date-nav"><span class="icon-btn"><svg class="i"><use href="#i-back"/></svg></span><span class="btn">오늘</span><span class="icon-btn"><svg class="i"><use href="#i-next"/></svg></span></div></div>
+      <div class="main-body">
+        <div class="table-wrap" data-c="<ReservationTable />">
+          <table class="res-table">
+            <thead><tr><th class="time-col"></th><th>대회의실<small>3층 · 12인</small></th><th>소회의실 A<small>3층 · 6인</small></th><th>소회의실 B<small>4층 · 4인</small></th><th>화상회의실<small>4층 · 8인</small></th></tr></thead>
+            <tbody>
+              <tr><td class="time">9:00</td><td class="past"></td><td class="past"></td><td class="past"></td><td class="past"></td></tr>
+              <tr><td class="time">10:00</td><td class="booked"><div class="booking"><b>주간 전체 회의</b><span>정우진 · 10:00~11:00</span></div></td><td class="past"></td><td class="past"></td><td class="past"></td></tr>
+              <tr><td class="time">11:00</td><td class="free"></td><td class="free"></td><td class="free"></td><td class="free"></td></tr>
+              <tr><td class="time">12:00</td><td class="free"></td><td class="free"></td><td class="free"></td><td class="free"></td></tr>
+              <tr><td class="time">13:00</td><td class="free"></td><td class="free"></td><td class="free"></td><td class="free"></td></tr>
+              <tr><td class="time">14:00</td><td class="free"></td><td class="booked" rowspan="2"><div class="booking mine"><b>채팅 프로젝트 회의</b><span>김하늘 · 14:00~16:00</span></div></td><td class="free"></td><td class="free"></td></tr>
+              <tr><td class="time">15:00</td><td class="free"></td><td class="booked"><div class="booking"><b>신입 면접</b><span>최유나 · 15:00~16:00</span></div></td><td class="free"></td></tr>
+              <tr><td class="time">16:00</td><td class="free"></td><td class="free"></td><td class="free"></td><td class="free"></td></tr>
+              <tr><td class="time">17:00</td><td class="free"></td><td class="free"></td><td class="free"></td><td class="free"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">빈 칸에 마우스를 올리면 예약할 수 있어요. 노란색은 내 예약, 빗금은 지난 시간이에요.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- 캘린더 ---------- -->
+  <div class="pane p-cal">
+    <aside class="sidebar" data-c="<CalendarSide />">
+      <div class="side-head"><h2>캘린더</h2></div>
+      <div class="legend"><span class="tag purple">회의</span><span class="tag red">공지</span><span class="tag amber">휴가</span><span class="tag blue">개인</span><span class="tag green">Google</span><span class="tag sky">Outlook</span></div>
+      <div class="side-section">다가오는 일정 (2주)</div>
+      <ul class="list">
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag purple">회의</span>채팅 프로젝트 회의 (소회의실 A)</div><div class="item-sub">12월 1일 (화) · 14:00</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag purple">회의</span>다온테크 화상 미팅 (화상회의실)</div><div class="item-sub">12월 2일 (수) · 11:00</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag green">Google</span>외부 세미나</div><div class="item-sub">12월 2일 (수) · 16:00</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag red">공지</span>전사 정보보안 교육</div><div class="item-sub">12월 3일 (목) · 15:00</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag green">Google</span>고객사 방문</div><div class="item-sub">12월 5일 (토) · 10:00</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag amber">휴가</span>한지호 연차</div><div class="item-sub">12월 7일 (월) · 종일</div></div></li>
+        <li class="list-item"><div class="item-info"><div class="item-title"><span class="tag blue">개인</span>팀 송년회</div><div class="item-sub">12월 10일 (목) · 19:00</div></div></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div class="main-head"><div><div class="main-title">캘린더</div><div class="main-sub">회의실 예약·공지·외부 캘린더 일정을 한곳에서</div></div>
+        <div class="head-actions"><span class="btn on">✓ Google 연동됨</span><span class="btn">Outlook 연동</span></div></div>
+      <div class="main-body">
+        <div class="cal-nav"><h3>2026년 12월</h3><span class="icon-btn"><svg class="i"><use href="#i-back"/></svg></span><span class="btn">오늘</span><span class="icon-btn"><svg class="i"><use href="#i-next"/></svg></span></div>
+        <div class="cal" data-c="<MonthGrid />">
+          <div class="cal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-grid">
+            <div class="cal-day other sun"><span class="cal-num">29</span></div>
+            <div class="cal-day other"><span class="cal-num">30</span></div>
+            <div class="cal-day today selected"><span class="cal-num">1</span><div class="ev purple">채팅 프로젝트 회의</div></div>
+            <div class="cal-day"><span class="cal-num">2</span><div class="ev purple">다온테크 화상 미팅</div><div class="ev green">외부 세미나</div></div>
+            <div class="cal-day"><span class="cal-num">3</span><div class="ev red">전사 정보보안 교육</div></div>
+            <div class="cal-day"><span class="cal-num">4</span></div>
+            <div class="cal-day sat"><span class="cal-num">5</span><div class="ev green">고객사 방문</div></div>
+            <div class="cal-day sun"><span class="cal-num">6</span></div>
+            <div class="cal-day"><span class="cal-num">7</span><div class="ev amber">한지호 연차</div></div>
+            <div class="cal-day"><span class="cal-num">8</span></div>
+            <div class="cal-day"><span class="cal-num">9</span></div>
+            <div class="cal-day"><span class="cal-num">10</span><div class="ev blue">팀 송년회</div></div>
+            <div class="cal-day"><span class="cal-num">11</span></div>
+            <div class="cal-day sat"><span class="cal-num">12</span></div>
+            <div class="cal-day sun"><span class="cal-num">13</span></div>
+            <div class="cal-day"><span class="cal-num">14</span></div>
+            <div class="cal-day"><span class="cal-num">15</span></div>
+            <div class="cal-day"><span class="cal-num">16</span></div>
+            <div class="cal-day"><span class="cal-num">17</span></div>
+            <div class="cal-day"><span class="cal-num">18</span></div>
+            <div class="cal-day sat"><span class="cal-num">19</span></div>
+            <div class="cal-day sun"><span class="cal-num">20</span></div>
+            <div class="cal-day"><span class="cal-num">21</span></div>
+            <div class="cal-day"><span class="cal-num">22</span></div>
+            <div class="cal-day"><span class="cal-num">23</span></div>
+            <div class="cal-day"><span class="cal-num">24</span></div>
+            <div class="cal-day hol"><span class="cal-num">25</span><div class="ev red">성탄절</div></div>
+            <div class="cal-day sat"><span class="cal-num">26</span></div>
+            <div class="cal-day sun"><span class="cal-num">27</span></div>
+            <div class="cal-day"><span class="cal-num">28</span></div>
+            <div class="cal-day"><span class="cal-num">29</span></div>
+            <div class="cal-day"><span class="cal-num">30</span></div>
+            <div class="cal-day"><span class="cal-num">31</span></div>
+            <div class="cal-day other"><span class="cal-num">1</span></div>
+            <div class="cal-day other sat"><span class="cal-num">2</span></div>
+          </div>
+        </div>
+        <div class="day-panel">
+          <div class="day-panel-head"><b>12월 1일 (화)</b><span class="btn primary">+ 일정 추가</span></div>
+          <div class="ev-row"><span class="ev-time">14:00</span><span class="tag purple">회의</span><span>채팅 프로젝트 회의 (소회의실 A)</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ---------- 결재 ---------- -->
+  <div class="pane p-appr">
+    <aside class="sidebar" data-c="<ApprovalSide />">
+      <div class="side-head"><h2>결재</h2><span class="small-btn">+ 기안 작성</span></div>
+      <input class="sr" type="radio" name="at" id="at-todo" checked>
+      <input class="sr" type="radio" name="at" id="at-mine">
+      <input class="sr" type="radio" name="at" id="at-done">
+      <div class="tabs"><label class="tab" for="at-todo">결재 대기<b>3</b></label><label class="tab" for="at-mine">내 기안</label><label class="tab" for="at-done">완료</label></div>
+      <ul class="list">
+        <li class="list-item todo active"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">휴가신청서</span>연차 휴가 신청 (12/24 ~ 12/26)</span></div><div class="item-row"><span class="item-sub">한지호 · 12/1</span><span class="tag amber">진행</span></div></div></li>
+        <li class="list-item todo"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">구매요청서</span>디자인 툴 라이선스 구매</span></div><div class="item-row"><span class="item-sub">오세린 · 12/1</span><span class="tag amber">진행</span></div></div></li>
+        <li class="list-item todo"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">지출결의서</span>프론트엔드팀 11월 회식비</span></div><div class="item-row"><span class="item-sub">오세린 · 11/30</span><span class="tag amber">진행</span></div></div></li>
+        <li class="list-item mine"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">구매요청서</span>테스트용 모니터 2대 구매</span></div><div class="item-row"><span class="item-sub">김하늘 · 11/29</span><span class="tag amber">진행</span></div></div></li>
+        <li class="list-item mine done"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">휴가신청서</span>반차 신청 (11/21 오후)</span></div><div class="item-row"><span class="item-sub">김하늘 · 11/19</span><span class="tag green">승인</span></div></div></li>
+        <li class="list-item done"><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">지출결의서</span>개발 도서 구입비</span></div><div class="item-row"><span class="item-sub">한지호 · 11/17</span><span class="tag red">반려</span></div></div></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <div class="main-head"><div><div class="main-title">휴가신청서</div><div class="main-sub">결재-2026-1201 · <span class="tag amber">진행</span></div></div></div>
+      <div class="main-body">
+        <article class="paper" data-c="<ApprovalPaper />">
+          <div class="paper-top"><h1>휴가신청서</h1>
+            <table class="sign-table">
+              <tr><th>기안</th><th>팀장</th><th>부장</th></tr>
+              <tr><td class="stamp-cell"><span class="stamp">지호</span></td><td class="stamp-cell"><span class="wait-label now">결재 대기</span></td><td class="stamp-cell"></td></tr>
+              <tr><td>한지호<br><span class="wait-label">12/1</span></td><td>김하늘<br><span class="wait-label">-</span></td><td>윤가영<br><span class="wait-label">-</span></td></tr>
+            </table>
+          </div>
+          <table class="doc-table">
+            <tr><th>문서번호</th><td>결재-2026-1201</td></tr>
+            <tr><th>기안자</th><td>한지호 사원 (프론트엔드팀)</td></tr>
+            <tr><th>기안일</th><td>12월 1일 (화)</td></tr>
+            <tr><th>제목</th><td>연차 휴가 신청 (12/24 ~ 12/26)</td></tr>
+            <tr><th>휴가 종류</th><td>연차</td></tr>
+            <tr><th>기간</th><td>2026-12-24 ~ 2026-12-26 (3일)</td></tr>
+            <tr><th>사유</th><td>개인 사유</td></tr>
+            <tr><th>업무 대행</th><td>오세린</td></tr>
+          </table>
+          <div class="approve-box">
+            <b>내 결재 차례예요</b>
+            <textarea id="apprComment" placeholder="의견 (반려할 때는 꼭 적어 주세요)"></textarea>
+            <div class="modal-actions"><span class="btn danger">반려</span><span class="btn primary">승인</span></div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- 알림 토스트 (누르면 닫힘) -->
+  <div class="toasts abs" data-c="<ToastStack />">
+    <label class="toast" for="t-close"><strong>전사 소통방 · 최유나</strong><span>오늘 오후 4시 전사 보안 교육이 있습니다.</span></label>
+    <label class="toast" for="t-close"><strong>결재 요청</strong><span>오세린님이 "디자인 툴 라이선스 구매" 결재를 요청했어요</span></label>
+  </div>
+
+  <!-- 새 메시지 모달 -->
+  <div class="modal-bg abs">
+    <div class="modal" data-c="<NewMessageModal />">
+      <h2>새 메시지</h2>
+      <div class="modal-body">
+        <input class="sr" type="radio" name="target" id="to-dept" checked>
+        <input class="sr" type="radio" name="target" id="to-person">
+        <div class="seg"><label for="to-dept">부서에게</label><label for="to-person">개인에게</label></div>
+        <div class="pick-dept">
+          <span class="field-label">부서 선택 (여러 개 가능)</span>
+          <ul class="check-list">
+            <li><label><div class="avatar sm a2">프론</div><div><div class="pick-name">프론트엔드팀</div><div class="pick-dept">3명</div></div><input type="checkbox" checked></label></li>
+            <li><label><div class="avatar sm a5">백엔</div><div><div class="pick-name">백엔드팀</div><div class="pick-dept">1명</div></div><input type="checkbox" checked></label></li>
+            <li><label><div class="avatar sm a4">디자</div><div><div class="pick-name">디자인팀</div><div class="pick-dept">1명</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a3">기획</div><div><div class="pick-name">기획팀</div><div class="pick-dept">1명</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a6">인사</div><div><div class="pick-name">인사팀</div><div class="pick-dept">1명</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a1">경영</div><div><div class="pick-name">경영지원팀</div><div class="pick-dept">1명</div></div><input type="checkbox"></label></li>
+          </ul>
+        </div>
+        <div class="pick-person">
+          <span class="field-label">받는 사람 (여러 명이면 그룹 채팅)</span>
+          <ul class="check-list">
+            <li><label><div class="avatar sm a5">민수</div><div><div class="pick-name">박민수 선임</div><div class="pick-dept">백엔드팀</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a4">서연</div><div><div class="pick-name">이서연 선임</div><div class="pick-dept">디자인팀</div></div><input type="checkbox" checked></label></li>
+            <li><label><div class="avatar sm a3">우진</div><div><div class="pick-name">정우진 팀장</div><div class="pick-dept">기획팀</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a6">유나</div><div><div class="pick-name">최유나 매니저</div><div class="pick-dept">인사팀</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a2">지호</div><div><div class="pick-name">한지호 사원</div><div class="pick-dept">프론트엔드팀</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a1">세린</div><div><div class="pick-name">오세린 사원</div><div class="pick-dept">프론트엔드팀</div></div><input type="checkbox"></label></li>
+            <li><label><div class="avatar sm a4">가영</div><div><div class="pick-name">윤가영 부장</div><div class="pick-dept">경영지원팀</div></div><input type="checkbox"></label></li>
+          </ul>
+        </div>
+        <label class="field"><span>채팅방 이름 (비우면 자동)</span><input id="mRoomName" placeholder="프론트엔드팀, 백엔드팀"></label>
+        <label class="field"><span>보낼 메시지 (선택)</span><textarea id="mFirstMsg" rows="2">내일 API 연동 회의 10시에 해요</textarea></label>
+      </div>
+      <div class="modal-foot"><div class="modal-actions"><label class="btn-ghost" for="m-new">취소</label><label class="btn-primary" for="m-new">보내기</label></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 로그인 =============================== -->
+<section class="screen s-login window" data-c="<LoginScreen />">
+  <div class="chrome"><b></b><b></b><b></b><span>teamtalk.ourcompany.co.kr/login</span></div>
+  <div class="login">
+    <div class="login-card">
+      <div class="logo"><div class="logo-mark">T</div>TeamTalk</div>
+
+      <div class="step1" data-c="<LoginStep1 />">
+        <p class="login-desc">회사 계정으로만 로그인할 수 있어요</p>
+        <label class="field"><span>회사 이메일 또는 사번</span><input id="loginId" value="haneul.kim@gmail.com"></label>
+        <label class="field"><span>비밀번호</span><input id="loginPw" type="password" value="1234"></label>
+        <p class="login-error">회사 이메일(@ourcompany.co.kr)만 로그인할 수 있어요.</p>
+        <label class="btn-primary wide" for="l-otp">다음</label>
+        <p class="login-foot">계정이 없나요? 회원가입 없이 <b>인사팀</b>에서 계정을 발급해요.</p>
+        <p class="login-demo">비밀번호 5번 틀리면 계정 잠김 · 퇴사자 계정은 로그인 불가</p>
+        <div class="step-dots"><i></i><i></i></div>
+      </div>
+
+      <div class="step2" data-c="<LoginStep2 />">
+        <p class="login-desc">han***@ourcompany.co.kr 로 인증번호를 보냈어요</p>
+        <label class="field"><span>인증번호 6자리 <b class="otp-timer">2:47</b></span><input id="otpInput" inputmode="numeric" maxlength="6" value="482" placeholder="000000"></label>
+        <p class="login-error"></p>
+        <label class="btn-primary wide" for="v-desk">인증하고 들어가기</label>
+        <div class="login-links"><span>인증번호 다시 받기</span><label for="l-otp">처음으로</label></div>
+        <div class="step-dots"><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 모바일 =============================== -->
+<section class="screen s-mobile">
+  <div class="phone" data-c="<ChatSide /> (모바일)">
+    <div class="sbar"><span>9:41</span><span>5G 100%</span></div>
+    <div class="push"><strong>전사 소통방 · 최유나</strong><span>오늘 오후 4시 전사 보안 교육이 있습니다.</span></div>
+    <div class="side-head"><h2>채팅</h2><span class="small-btn">+ 새 메시지</span></div>
+    <div class="search"><input id="mSearch" placeholder="채팅방 검색"></div>
+    <div class="tabs"><span class="tab" style="background:var(--accent);color:#fff;font-weight:600">전체<b style="color:#fff">4</b></span><span class="tab">전사<b>1</b></span><span class="tab">부서<b>2</b></span><span class="tab">개인<b>1</b></span></div>
+    <ul class="list">
+      <li class="list-item"><div class="avatar a3">채</div><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag gray">그룹</span>채팅 프로젝트 TF</span><span class="item-time">10:12</span></div><div class="item-sub">알림 토스트는 오른쪽 위에 쌓이게 할게요</div></div></li>
+      <li class="list-item"><div class="avatar a6">전</div><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag purple">전사</span>전사 소통방</span><span class="item-time">10:20</span></div><div class="item-row"><span class="item-sub">오늘 오후 4시 전사 보안 교육이…</span><span class="unread-badge">1</span></div></div></li>
+      <li class="list-item"><div class="avatar a2">프</div><div class="item-info"><div class="item-row"><span class="item-title"><span class="tag blue">부서</span>프론트엔드팀</span><span class="item-time">9:22</span></div><div class="item-row"><span class="item-sub">넵 저는 모바일 화면 위주로…</span><span class="unread-badge">2</span></div></div></li>
+      <li class="list-item"><div class="avatar a5">민수</div><div class="item-info"><div class="item-row"><span class="item-title">박민수</span><span class="item-time">8:50</span></div><div class="item-row"><span class="item-sub">소켓 이벤트 이름 정리해서…</span><span class="unread-badge">1</span></div></div></li>
+      <li class="list-item"><div class="avatar a4">서연</div><div class="item-info"><div class="item-row"><span class="item-title">이서연</span><span class="item-time">어제</span></div><div class="item-sub">컬러 팔레트 파일 받았어요, 감사해요!</div></div></li>
+    </ul>
+    <nav class="bottom-bar">
+      <span class="rail-item"><svg class="i"><use href="#i-today"/></svg>오늘<em class="rail-badge">9</em></span>
+      <span class="rail-item"><svg class="i"><use href="#i-notice"/></svg>공지<em class="rail-badge">2</em></span>
+      <span class="rail-item on"><svg class="i"><use href="#i-chat"/></svg>채팅<em class="rail-badge">4</em></span>
+      <span class="rail-item"><svg class="i"><use href="#i-docs"/></svg>요청</span>
+      <span class="rail-item"><svg class="i"><use href="#i-meeting"/></svg>회의실</span>
+      <span class="rail-item"><svg class="i"><use href="#i-calendar"/></svg>캘린더</span>
+      <span class="rail-item"><svg class="i"><use href="#i-approval"/></svg>결재<em class="rail-badge">3</em></span>
+    </nav>
+  </div>
+
+  <div class="phone" data-c="<ChatMain /> (모바일)">
+    <div class="sbar"><span>9:41</span><span>5G 100%</span></div>
+    <div class="main-head">
+      <span class="icon-btn"><svg class="i"><use href="#i-back"/></svg></span>
+      <div><div class="main-title">채팅 프로젝트 TF</div><div class="main-sub">그룹 채팅 · 4명</div></div>
+      <div class="head-actions"><span class="live"><i></i>연결됨</span></div>
+    </div>
+    <div class="messages">
+      <div class="date-divider">12월 1일 (화)</div>
+      <div class="msg"><div class="avatar sm a5">민수</div><div class="msg-body"><span class="msg-name">박민수 · 백엔드팀</span><div class="msg-line"><div class="bubble">API 명세 초안 노션에 올렸어요!</div><div class="msg-meta"><span>9:10</span></div></div></div></div>
+      <div class="msg mine"><div class="msg-body"><div class="msg-line"><div class="bubble">좋아요. 저는 채팅방 화면 맡을게요</div><div class="msg-meta"><span class="read-count">2</span><span>9:15</span></div></div></div></div>
+      <div class="msg"><div class="avatar sm a2">지호</div><div class="msg-body"><span class="msg-name">한지호 · 프론트엔드팀</span><div class="msg-line"><div class="bubble">읽음 숫자 노란색으로 하는 거 괜찮네요</div><div class="msg-meta"><span>10:05</span></div></div></div></div>
+      <div class="msg mine"><div class="msg-body"><div class="msg-line"><div class="bubble">알림 토스트는 오른쪽 위에 쌓이게 할게요</div><div class="msg-meta"><span class="read-count">3</span><span>10:12</span></div></div></div></div>
+    </div>
+    <div class="typing"><span><i></i><i></i><i></i></span>이서연님이 입력 중...</div>
+    <div class="composer"><span class="icon-btn"><svg class="i"><use href="#i-clip"/></svg></span><textarea id="mMsg" rows="1" placeholder="메시지 입력"></textarea><button class="send-btn" type="button">전송</button></div>
+    <nav class="bottom-bar">
+      <span class="rail-item"><svg class="i"><use href="#i-today"/></svg>오늘<em class="rail-badge">9</em></span>
+      <span class="rail-item"><svg class="i"><use href="#i-notice"/></svg>공지<em class="rail-badge">2</em></span>
+      <span class="rail-item on"><svg class="i"><use href="#i-chat"/></svg>채팅<em class="rail-badge">4</em></span>
+      <span class="rail-item"><svg class="i"><use href="#i-docs"/></svg>요청</span>
+      <span class="rail-item"><svg class="i"><use href="#i-meeting"/></svg>회의실</span>
+      <span class="rail-item"><svg class="i"><use href="#i-calendar"/></svg>캘린더</span>
+      <span class="rail-item"><svg class="i"><use href="#i-approval"/></svg>결재<em class="rail-badge">3</em></span>
+    </nav>
+  </div>
+</section>
+
+  </div>
+</main>
+
+<section class="band spec">
+  <div class="wrap">
+    <div>
+      <h2>필수 기능이 시안 어디에 있나</h2>
+      <p class="lead">PC 화면 기준, 눌러서 확인할 수 있는 곳은 굵게 표시</p>
+      <ol>
+        <li><b>사용자 인증</b><p>로그인 탭: 회사 이메일/사번 → <strong>다음</strong> → 메일 인증번호 6자리(3분 타이머). 회사 도메인만 허용, 5회 실패 시 잠금, 퇴사자 차단. 왼쪽 아래 <strong>내 프로필</strong>을 누르면 로그아웃</p></li>
+        <li><b>채팅방 생성</b><p><strong>+ 새 메시지</strong> → 부서에게/개인에게 선택, 여러 명이면 그룹 채팅, 방 이름과 첫 메시지</p></li>
+        <li><b>실시간 메시지</b><p>"실시간 연결됨" 표시, 입력 중 표시, 전송 중 메시지(흐리게), 채팅 목록 최신순 정렬</p></li>
+        <li><b>읽음 표시</b><p>메시지 옆 노란 숫자 = 안 읽은 사람 수, <strong>숫자에 마우스를 올리면</strong> 누가 안 읽었는지. 공지는 읽음 확인 막대</p></li>
+        <li><b>알림</b><p>오늘 탭에 확인할 일 모아 보기, 오른쪽 위 토스트(채팅·결재 요청, <strong>누르면 닫힘</strong>), 메뉴별 빨간 뱃지, 목록 탭별 안 읽은 수, 모바일 푸시</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2>프론트엔드 설계 포인트</h2>
+      <p class="lead">위 <strong>React 컴포넌트 표시</strong>를 켜면 화면 위에 컴포넌트 이름이 보임</p>
+      <ol>
+        <li><b>오늘 탭</b><p>로그인하면 처음 보이는 화면. 안 읽은 대화·결재 대기·공지·일정을 모아 보여 주고, 누르면 해당 메뉴로 이동. 메뉴 순서는 오늘 → 공지 → 채팅</p></li>
+        <li><b>컴포넌트 설계</b><p><code>App</code> → <code>Rail</code> + <code>TodayMain</code> + 메뉴별 <code>XxxSide</code>/<code>XxxMain</code> 한 쌍. 시안 JS의 <code>sections</code> 객체를 그대로 라우트 표로 옮기면 됨</p></li>
+        <li><b>반응형</b><p>1000px 이하 목록 폭 축소, 860px 이하 본문만, 768px 이하 메뉴 바가 아래 탭 바로 이동 (시안 JS와 같은 기준)</p></li>
+        <li><b>상태 관리</b><p>시안의 <code>state</code> 하나를 <code>authStore</code>·<code>chatStore</code>(방, 메시지, 입력 중인 글)·<code>uiStore</code>(현재 메뉴, 탭)로 분리</p></li>
+        <li><b>실시간 업데이트</b><p>시안의 <code>receiveMessage()</code> 자리에 WebSocket 연결. <code>message:new</code>, <code>message:read</code>, <code>typing</code>, <code>approval:request</code> 이벤트</p></li>
+        <li><b>인터랙션 최적화</b><p>보내자마자 표시(낙관적 업데이트), 방별 입력 중인 글 보존, 한글 조합 중 Enter 중복 전송 방지(<code>isComposing</code>), 긴 대화는 가상 스크롤</p></li>
+      </ol>
+    </div>
+    <p class="note">탭·메뉴·모달·토스트는 JavaScript 없이 숨긴 radio/checkbox와 CSS <code>:checked</code>로만 동작합니다. 실제 기능 동작은 팀의 chat-draft.html(JS 버전)을 참고하세요.</p>
+  </div>
+</section>
